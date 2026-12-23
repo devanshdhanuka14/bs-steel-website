@@ -87,5 +87,5 @@ const types = ['All', 'Doosan', ...new Set(others.map((g) => g.type))];
   .group h2 { font-size: 42px; margin-bottom: 24px; }
   .none { margin-top: 44px; }
   .none p { margin: 14px 0 24px; }
-  @media (max-width: 760px) { .tools { grid-template-columns: 1fr; padding: 22px 18px; } }
+  @media (max-width: 760px) { .tools { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; } }
 </style>
