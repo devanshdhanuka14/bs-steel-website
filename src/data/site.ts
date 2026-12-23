@@ -3,11 +3,10 @@
 
 export const site = {
   name: 'BS STEEL TRADERS LLP',
-  // Change to the real domain once it is bought.
-  url: 'https://www.example.com',
+  url: 'https://bssteeltraders.com',
 
-  // false = search engines are told not to list the site. Set to true at launch.
-  live: false,
+  // false = search engines are told not to list the site. Launched 23 December 2026.
+  live: true,
 
   phone: '+91 93222 44704', // e.g. '+91 98765 43210'
   landline: '022-49244477', // office number, with the 0 and city code
