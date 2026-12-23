@@ -11,7 +11,7 @@ export const site = {
 
   phone: '+91 93222 44704', // e.g. '+91 98765 43210'
   whatsapp: '919322244704', // digits only, with country code, e.g. '919876543210'
-  email: 'djsteelinda@gmail.com',
+  email: 'djsteelindia@gmail.com',
   address: ['No. 4, Kamaldeep Industrial Estate', 'Sonawala X Road No. 2, Goregaon (E)', 'Mumbai 400063, India'] as string[], // one entry per line
   gstin: '', // hidden on the site while empty
   mapEmbedUrl:
