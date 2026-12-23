@@ -2,6 +2,13 @@
   // Cloudflare Workers, static files only
   "name": "bs-steel-website",
   "compatibility_date": "2026-12-01",
+  // Addresses that open this site
+  "routes": [
+    { "pattern": "bssteeltraders.com", "custom_domain": true },
+    { "pattern": "www.bssteeltraders.com", "custom_domain": true }
+  ],
+  // Keep the *.workers.dev test link working
+  "workers_dev": true,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
