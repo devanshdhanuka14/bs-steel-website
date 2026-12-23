@@ -25,10 +25,10 @@ export const show = {
   address: site.address.length ? site.address : ['[Gala number, industrial estate]', 'Goregaon East, Mumbai [PIN]'],
 };
 
-export const telLink = site.phone ? `tel:${site.phone.replace(/[^+\d]/g, '')}` : '/#contact';
+export const telLink = site.phone ? `tel:${site.phone.replace(/[^+\d]/g, '')}` : '/contact/';
 export const landlineLink = `tel:+91${site.landline.replace(/\D/g, '').replace(/^0/, '')}`;
-export const mailLink = site.email ? `mailto:${site.email}` : '/#contact';
+export const mailLink = site.email ? `mailto:${site.email}` : '/contact/';
 
 export function whatsappLink(message = 'Hello, I have an enquiry.') {
-  return site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}` : '/#contact';
+  return site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}` : '/contact/';
 }

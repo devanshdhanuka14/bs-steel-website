@@ -1,0 +1,35 @@
+---
+import EnquiryForm from './EnquiryForm.astro';
+import Icon from './Icon.astro';
+import { site, show, telLink, landlineLink, mailLink } from '../data/site';
+interface Props { map?: boolean; heading?: boolean }
+const { map = false, heading = true } = Astro.props;
+---
+<div class="wrap contact">
+  <div class="info" data-reveal>
+    {heading && <h2>Send an enquiry</h2>}
+    <p class="first">Tell us the grade, size and quantity. We will check stock and send you a price.</p>
+    <dl>
+      <div><dt><Icon name="phone" size={20} />Office landline</dt><dd><a href={landlineLink}>{site.landline}</a></dd></div>
+      <div><dt><Icon name="chat" size={20} />Mobile and WhatsApp</dt><dd><a href={telLink}>{show.phone}</a></dd></div>
+      <div><dt><Icon name="mail" size={20} />Email</dt><dd><a href={mailLink}>{show.email}</a></dd></div>
+      <div><dt><Icon name="pin" size={20} />Address</dt><dd>{show.address.map((l) => <div>{l}</div>)}</dd></div>
+    </dl>
+  </div>
+  <div class="form" data-reveal><EnquiryForm /></div>
+</div>
+{map && site.mapEmbedUrl && <div class="wrap map"><iframe src={site.mapEmbedUrl} title={`Map to ${site.name}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>}
+
+<style>
+  .contact { display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start; }
+  .info { flex: 1 1 min(340px, 100%); font-size: 20px; }
+  h2 + .first { margin-top: 16px; }
+  dl { margin: 28px 0 0; }
+  dl > div { padding: 14px 0; border-top: 1px solid var(--line); }
+  dt { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--muted); }
+  dd { margin: 2px 0 0 30px; font-weight: 500; }
+  .form { flex: 1.4 1 min(480px, 100%); background: #fff; padding: 36px; border-top: 5px solid var(--accent); }
+  .map { margin-top: 56px; }
+  .map iframe { width: 100%; height: 420px; border: 0; }
+  @media (max-width: 760px) { .form { padding: 26px 20px; } }
+</style>

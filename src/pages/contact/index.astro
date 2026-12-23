@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+import blocks from '../../assets/photos/doosan-blocks.jpg';
+---
+<Base title="Contact | BS STEEL TRADERS LLP, Mumbai" description="Send an enquiry to BS STEEL TRADERS LLP, Goregaon East, Mumbai. Call, WhatsApp or email us your grade, size and quantity.">
+  <PageHead title="Contact" img={blocks} at="50% 70%" text="Call, WhatsApp or send us your enquiry below." />
+  <section class="section band"><ContactBlock map /></section>
+</Base>

@@ -1,75 +1,75 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import EnquiryForm from '../components/EnquiryForm.astro';
+import GradeCard from '../components/GradeCard.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import Steps from '../components/Steps.astro';
+import Icon from '../components/Icon.astro';
 import { doosan, others } from '../data/grades';
-import { site, show, telLink, landlineLink, mailLink } from '../data/site';
 import { stockPhoto } from '../data/photos';
+import press from '../assets/photos/doosan-press.jpg';
 import blocks from '../assets/photos/doosan-blocks.jpg';
 import furnace from '../assets/photos/doosan-furnace.jpg';
 import changwon from '../assets/photos/doosan-changwon.jpg';
-import p1 from '../assets/photos/process-1-melting.jpg';
-import p2 from '../assets/photos/process-2-degassing.jpg';
-import p3 from '../assets/photos/process-3-esr.jpg';
-import p4 from '../assets/photos/process-4-heating.jpg';
-import p5 from '../assets/photos/process-5-forging.jpg';
-import p6 from '../assets/photos/process-6-heat-treatment.jpg';
-import p7 from '../assets/photos/process-7-inspection.jpg';
 
-const steps = [
-  { img: p1, text: 'Melting', at: '45% 50%' },
-  { img: p2, text: 'Vacuum degassing', at: '80% 50%' },
-  { img: p3, text: 'Remelting (ESR), for DPX1', at: '50% 50%' },
-  { img: p4, text: 'Heating', at: '45% 50%' },
-  { img: p5, text: 'Forging', at: '40% 50%' },
-  { img: p6, text: 'Heat treatment', at: '55% 50%' },
-  { img: p7, text: 'Testing and inspection', at: '50% 50%' },
-];
-const gears = stockPhoto('gears');
 const saw = stockPhoto('bandsaw');
+const slides = [
+  { img: blocks, at: '50% 34%', name: 'Mould steel blocks' },
+  { img: press, at: '50% 58%', name: 'Forging press' },
+  ...(saw ? [{ img: saw, at: '50% 60%', name: 'Band saw cutting' }] : []),
+];
 ---
 <Base
   title="BS STEEL TRADERS LLP"
   description="Authorised stockist and dealer of Doosan Enerbility Co., Ltd, South Korea. HP4A, HP4MA(D2), HP4MA(D2)_HH, DPX1, plus C45, P20, 4140, EN36C, 20MnCr5 and 16MnCr5. Cut to size, no minimum order."
 >
-  <section class="hero">
-    <div class="copy">
+  <section class="hero dark">
+    <div class="slides">
+      {slides.map((s, i) => <Image class:list={['slide', { on: i === 0 }]} src={s.img} alt="" widths={[640, 1065, 1600]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} style={`object-position:${s.at}`} />)}
+    </div>
+    <div class="wrap copy">
       <h1>Doosan Plastic Mould Steel in Mumbai</h1>
       <p>BS STEEL TRADERS LLP is an authorised stockist and dealer of Plastic Mould Steel and Tool Steel for Doosan Enerbility Co., Ltd, South Korea.</p>
-      <p>All the pieces in Doosan have low and controlled carbon, which provides better segregation levels when compared to European brands. This means better polishability (up to 1 micron is achievable using diamond paste) and machinability. Our Doosan steel is ultrasonically tested and supplied with the mill test certificate.</p>
-      <p>We also supply C45, P20, 4140, EN36C and MnCr5 steels. We can supply the material as per your requirement, with no minimum order.</p>
-      <div class="btns"><a class="btn white" href="#contact">Send enquiry</a><a class="btn line" href="#products">See our grades</a></div>
+      <div class="btns"><a class="btn hot" href="/products/">See all products <Icon name="arrow" /></a><a class="btn line" href="/contact/#enquiry">Send enquiry</a></div>
     </div>
-    <div class="pic"><Image src={blocks} alt="Forged Doosan mould steel blocks with blue and green painted ends" widths={[480, 800, 1065]} sizes="(max-width: 1000px) 100vw, 56vw" loading="eager" fetchpriority="high" /></div>
+    <div class="wrap dots">{slides.map((s, i) => <button type="button" aria-label={`Show photo: ${s.name}`} aria-pressed={i === 0 ? 'true' : 'false'}></button>)}</div>
   </section>
 
-  <section id="products" class="section">
-    <div class="wrap">
-      <h2>Doosan Plastic Mould Steel</h2>
-      <p class="lead">Our main line. It comes pre-hardened from Doosan in South Korea, so you can machine the mould without heat treating it again.</p>
-      <div class="pair">
-        <div class="pic"><Image src={furnace} alt="Red-hot steel blocks coming out of the heat treatment furnace at Doosan" widths={[480, 800]} sizes="(max-width: 1000px) 100vw, 420px" /></div>
-        <div class="scroll">
-          <table class="grades">
-            <thead><tr><th scope="col">Grade</th><th scope="col">Improved from</th><th scope="col">Hardness</th><th scope="col">Used for</th></tr></thead>
-            <tbody>{doosan.map((g) => <tr><th scope="row"><a href={`/grades/${g.slug}/`}>{g.name}</a></th><td>{g.alsoKnownAs}</td><td>{g.hardness}</td><td>{g.shortUse}</td></tr>)}</tbody>
-          </table>
-        </div>
+  <section class="finder">
+    <form class="wrap" action="/products/" method="get" role="search">
+      <label for="q">Know your grade?</label>
+      <div class="box"><Icon name="search" size={22} /><input id="q" name="q" type="search" placeholder="Try 2738, EN19 or C45" autocomplete="off" /></div>
+      <button class="btn" type="submit">Find it</button>
+    </form>
+  </section>
+
+  <section class="section about">
+    <div class="wrap two">
+      <div class="shot" data-reveal><Image src={furnace} alt="Red-hot steel blocks coming out of the heat treatment furnace at Doosan" widths={[480, 800, 1200]} sizes="(max-width: 1000px) 100vw, 560px" /></div>
+      <div data-reveal>
+        <h2>Why Doosan steel</h2>
+        <p>All the pieces in Doosan have low and controlled carbon, which provides better segregation levels when compared to European brands. This means better polishability (up to 1 micron is achievable using diamond paste) and machinability. Our Doosan steel is ultrasonically tested and supplied with the mill test certificate.</p>
+        <p>We also supply C45, P20, 4140, EN36C and MnCr5 steels. We can supply the material as per your requirement, with no minimum order.</p>
+        <a class="more" href="/doosan/">More about Doosan <Icon name="arrow" /></a>
       </div>
     </div>
   </section>
 
-  <section id="other-steels" class="section band">
+  <section id="products" class="section band">
     <div class="wrap">
-      <h2>Other steels we supply</h2>
-      <p class="lead">Carbon, mould, alloy and case hardening steels for toolrooms and machine shops, cut to size the same way.</p>
-      <div class:list={['pair', 'flip', { solo: !gears }]}>
-        {gears && <div class="pic"><Image src={gears} alt="Hardened steel gears" widths={[480, 800]} sizes="(max-width: 1000px) 100vw, 420px" /></div>}
-        <div class="scroll">
-          <table class="grades">
-            <thead><tr><th scope="col">Grade</th><th scope="col">Type</th><th scope="col">Also known as</th><th scope="col">Used for</th></tr></thead>
-            <tbody>{others.map((g) => <tr><th scope="row"><a href={`/grades/${g.slug}/`}>{g.name}</a></th><td>{g.type}</td><td>{g.alsoKnownAs}</td><td>{g.shortUse}</td></tr>)}</tbody>
-          </table>
+      <div class="sechead" data-reveal>
+        <div><h2>Doosan Plastic Mould Steel</h2><p class="lead">Our main line. It comes pre-hardened from Doosan in South Korea, so you can machine the mould without heat treating it again.</p></div>
+        <a class="more" href="/products/">See all products <Icon name="arrow" /></a>
+      </div>
+      <div class="cards">{doosan.map((g, i) => <div class="cell" data-reveal style={`--d:${i * 0.08}s`}><GradeCard grade={g} /></div>)}</div>
+
+      <div id="other-steels" class="sechead second" data-reveal>
+        <div><h2>Other steels we supply</h2><p class="lead">Carbon, mould, alloy and case hardening steels for toolrooms and machine shops, cut to size the same way.</p></div>
+      </div>
+      <div class="cards small">
+        {others.map((g, i) => <div class="cell" data-reveal style={`--d:${(i % 4) * 0.08}s`}><GradeCard grade={g} /></div>)}
+        <div class="cell" data-reveal style="--d:.24s">
+          <a class="help" href="/contact/#enquiry"><strong>Not sure which grade?</strong><span>Tell us the part, the plastic and the finish you need, and we will suggest a grade.</span><span class="go">Ask us <Icon name="arrow" /></span></a>
         </div>
       </div>
     </div>
@@ -78,20 +78,20 @@ const saw = stockPhoto('bandsaw');
   <section id="doosan" class="dark works">
     <Image class="plant" src={changwon} alt="Aerial view of Doosan's plant at Changwon, South Korea" widths={[640, 1100, 1546]} sizes="100vw" />
     <div class="wrap">
-      <div class="panel over">
+      <div class="over" data-reveal>
         <h2>Made by Doosan in Changwon, South Korea</h2>
         <p>Doosan Enerbility melts, forges, heat treats and inspects its mould steel at its own plant. The blocks are forged on 13,000 ton and 4,200 ton presses, and the plant is ISO 9001 certified.</p>
         <p>We are authorised by Doosan to stock and sell this steel in India.</p>
       </div>
-      <h3 class="how">How the steel is made</h3>
-      <div class="scroll"><ol class="steps">{steps.map((s) => <li><Image src={s.img} alt="" width={Math.min(400, s.img.width)} style={`object-position:${s.at}`} />{s.text}</li>)}</ol></div>
+      <div class="sechead how"><h3>How the steel is made</h3><a class="more" href="/doosan/">See each step <Icon name="arrow" /></a></div>
+      <Steps />
     </div>
   </section>
 
-  <section id="supply" class:list={['supply', { nophoto: !saw }]}>
-    {saw && <div class="saw"><Image src={saw} alt="Band saw cutting a steel bar" widths={[700, 1100, 1600]} sizes="(max-width: 760px) 100vw, 64vw" /></div>}
+  <section id="supply" class="supply">
+    {saw && <Image class="sawpic" src={saw} alt="Band saw cutting a steel bar" widths={[700, 1100, 1600]} sizes="100vw" />}
     <div class="wrap">
-      <div class="panel">
+      <div class="panel" data-reveal>
         <h2>Cutting and supply</h2>
         <div class="four">
           <div><h3>Cut pieces</h3><p>We cut on our own band saws in Goregaon East. There is no minimum order, so a single small piece is fine.</p></div>
@@ -99,86 +99,105 @@ const saw = stockPhoto('bandsaw');
           <div><h3>Test certificates</h3><p>Doosan material is supplied with the mill test certificate.</p></div>
           <div><h3>Help with the grade</h3><p>Tell us the part, the plastic and the finish you need, and we will suggest a grade.</p></div>
         </div>
-        <a class="btn" href="#contact">Send your size</a>
+        <div class="btns"><a class="btn hot" href="/contact/#enquiry">Send your size <Icon name="arrow" /></a></div>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="section band">
-    <div class="wrap contact">
-      <div class="info">
-        <h2>Send an enquiry</h2>
-        <p>Tell us the grade, size and quantity. We will check stock and send you a price.</p>
-        <p><strong>Office landline</strong><br /><a href={landlineLink}>{site.landline}</a></p>
-        <p><strong>Mobile and WhatsApp</strong><br /><a href={telLink}>{show.phone}</a></p>
-        <p><strong>Email</strong><br /><a href={mailLink}>{show.email}</a></p>
-        <address><strong>Address</strong>{show.address.map((l) => <div>{l}</div>)}</address>
-      </div>
-      <div class="form"><EnquiryForm /></div>
-    </div>
-    {site.mapEmbedUrl && <div class="wrap map"><iframe src={site.mapEmbedUrl} title={`Map to ${site.name}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>}
-  </section>
+  <section id="contact" class="section band"><ContactBlock /></section>
 </Base>
 
+<script>
+  // Hero photos change on their own until the visitor picks one.
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = [...document.querySelectorAll('.dots button')];
+  let at = 0;
+  const showSlide = (n: number) => {
+    at = n;
+    slides.forEach((s, i) => s.classList.toggle('on', i === n));
+    dots.forEach((d, i) => d.setAttribute('aria-pressed', String(i === n)));
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const timer = still ? 0 : window.setInterval(() => { if (!document.hidden) showSlide((at + 1) % slides.length); }, 6500);
+  dots.forEach((d, i) => d.addEventListener('click', () => { clearInterval(timer); showSlide(i); }));
+</script>
+
 <style>
-  .hero { display: flex; flex-wrap: wrap; background: var(--blue); color: #fff; }
-  .copy { flex: 1 1 min(480px, 100%); display: flex; flex-direction: column; justify-content: center; padding: 72px 56px 72px max(32px, calc((100vw - 1280px) / 2 + 32px)); }
-  .copy p { margin-top: 16px; line-height: 1.55; max-width: 560px; }
-  .copy h1 + p { margin-top: 24px; font-size: 21px; line-height: 1.45; }
-  .copy .btns { margin-top: 32px; }
-  .pic { position: relative; }
-  .pic :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero .pic { flex: 1.25 1 min(560px, 100%); min-height: min(600px, 80vw); }
-  .hero .pic :global(img) { object-position: 50% 30%; }
+  .hero { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: min(720px, calc(100svh - 190px)); }
+  .slides, .slides :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .slides :global(img) { object-fit: cover; opacity: 0; transition: opacity 1.4s; }
+  .slides :global(img.on) { opacity: 1; animation: drift 9s ease-out both; }
+  @keyframes drift { from { transform: scale(1.09); } to { transform: none; } }
+  .slides::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(12 20 28 / .93) 0%, rgb(12 20 28 / .8) 38%, rgb(12 20 28 / .12) 78%); }
+  .copy { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 72px 40px; }
+  .copy h1 { max-width: 720px; font-size: clamp(50px, 6.6vw, 96px); line-height: .95; }
+  .copy p { margin-top: 24px; max-width: 570px; font-size: 21px; line-height: 1.5; }
+  .copy .btns { margin-top: 34px; }
+  .dots { position: relative; display: flex; gap: 10px; padding-bottom: 26px; }
+  .dots button { width: 56px; height: 28px; padding: 0; border: 0; background: linear-gradient(rgb(255 255 255 / .45) 0 0) center / 100% 4px no-repeat; cursor: pointer; }
+  .dots button[aria-pressed='true'] { background-image: linear-gradient(var(--accent) 0 0); }
 
-  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 32px 40px; }
-  .flip { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
-  .flip .pic { order: 2; }
-  .solo { grid-template-columns: minmax(0, 1fr); }
-  .pair .pic { min-height: 340px; }
+  .finder { background: var(--accent); }
+  .finder form { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding-block: 22px; }
+  @media (min-width: 761px) and (max-width: 1500px) { .finder form { padding-right: 130px; } }
+  .finder label { font: 700 32px/1 var(--head); }
+  .box { flex: 1 1 280px; display: flex; align-items: center; gap: 12px; background: #fff; padding-inline: 16px; }
+  .box input { flex: 1; min-width: 0; height: 56px; border: 0; background: none; font: 500 19px Barlow, Arial, sans-serif; color: var(--ink); }
+  .box:focus-within { outline: 3px solid var(--ink); }
+  .box input:focus { outline: 0; }
+  .finder .btn { background: var(--ink); border-color: var(--ink); min-height: 56px; }
+  .finder .btn:hover { background: #000; }
 
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px 72px; align-items: center; }
+  .shot { position: relative; margin: 0 0 18px 18px; }
+  .shot::before { content: ''; position: absolute; inset: 18px 18px -18px -18px; background: var(--accent); }
+  .shot :global(img) { position: relative; width: 100%; height: 440px; object-fit: cover; }
+  .two p { margin-top: 20px; }
+  .two h2 + p { font-size: 20px; }
+  .two .more { margin-top: 26px; }
+
+  .cell { display: grid; }
+  .second { margin-top: 76px; }
+  .help { display: flex; flex-direction: column; background: var(--ink); color: #fff; padding: 26px 24px 0; }
+  .help strong { font: 700 36px/1.05 var(--head); margin-bottom: 14px; }
+  .help .go { display: flex; justify-content: space-between; align-items: center; margin: auto -24px 0; padding: 15px 24px; background: var(--accent); color: var(--ink); font-weight: 600; }
+  .help .go :global(svg) { transition: transform .25s; }
+  .help:hover .go :global(svg) { transform: translateX(5px); }
+  .help > span:not(.go) { padding-bottom: 24px; }
+
+  .works { padding-bottom: 88px; }
   .plant { width: 100%; height: 560px; object-fit: cover; object-position: 50% 40%; }
-  .panel { background: #fff; color: var(--ink); max-width: 720px; padding: 52px; }
-  .over { max-width: 700px; margin-top: -230px; position: relative; }
-  .over h2 { font-size: clamp(38px, 3.6vw, 50px); }
+  .over { position: relative; max-width: 720px; margin: -250px 0 0 -52px; padding: 52px; background: var(--ink); }
   .over p { margin-top: 16px; }
-  .how { font-size: 34px; margin: 64px 0 22px; }
-  .steps { list-style: none; margin: 0; padding: 0 0 80px; display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 6px; font-size: 17px; font-weight: 500; line-height: 1.3; }
-  .steps :global(img) { width: 100%; height: 300px; object-fit: cover; margin-bottom: 12px; }
+  .how { margin: 34px 0 22px; align-items: center; }
+  .how h3 { font-size: 36px; }
+  .works .more { color: #fff; }
 
-  .supply { position: relative; padding-block: 110px; background: var(--blue); }
-  .saw { position: absolute; inset: 0 0 0 auto; width: 64%; }
-  .saw :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; }
+  .supply { position: relative; padding-block: 110px; background: var(--ink); }
+  .sawpic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 60%; }
   .supply .wrap { position: relative; }
-  .nophoto { padding-block: 88px; }
-  .nophoto .panel { max-width: none; }
-  .nophoto .four { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+  .panel { background: #fff; max-width: 720px; padding: 52px; }
   .four { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 30px 44px; margin: 32px 0 36px; }
   .four p { margin-top: 6px; }
 
-  .contact { display: flex; flex-wrap: wrap; gap: 48px 80px; }
-  .info { flex: 1 1 min(340px, 100%); font-size: 20px; }
-  .info > p, address { margin-top: 18px; font-style: normal; }
-  .info strong { font-weight: 600; }
-  .form { flex: 1.4 1 min(480px, 100%); }
-  .map { margin-top: 56px; }
-  .map iframe { width: 100%; height: 400px; border: 0; }
-
-  @media (max-width: 1000px) {
-    .pair, .flip { grid-template-columns: minmax(0, 1fr); }
-    .flip .pic { order: 0; }
-    .saw { width: 100%; }
-  }
+  @media (max-width: 1400px) { .over { margin-left: 0; } }
+  @media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); } .shot :global(img) { height: 320px; } }
   @media (max-width: 760px) {
-    .copy { padding: 52px 20px; }
-    .pair .pic { min-height: 260px; }
-    .panel { padding: 32px 26px; }
-    .plant { height: 380px; }
-    .over { margin-top: -110px; }
-    .steps { padding-bottom: 56px; }
+    .hero { min-height: 560px; }
+    .slides::after { background: linear-gradient(rgb(12 20 28 / .62), rgb(12 20 28 / .88)); }
+    .copy { padding-block: 48px 24px; }
+    .copy p { font-size: 19px; }
+    .finder .btn { flex: 1; justify-content: center; }
+    .box { flex-basis: 100%; }
+    .plant { height: 340px; }
+    .over { margin-top: -90px; padding: 32px 26px; }
+    .works { padding-bottom: 60px; }
     .supply { padding: 0 0 60px; }
-    .saw { position: static; height: 300px; }
-    .saw + .wrap { margin-top: -28px; }
-    .nophoto { padding-block: 60px; }
+    .sawpic { position: static; height: 300px; }
+    .supply .panel { margin-top: -40px; padding: 32px 26px; }
+    .second { margin-top: 56px; }
+    .help { padding: 18px 14px 0; font-size: 16px; }
+    .help strong { font-size: 27px; }
+    .help .go { margin-inline: -14px; padding: 12px 14px; }
   }
 </style>

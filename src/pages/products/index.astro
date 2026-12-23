@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import GradeCard from '../../components/GradeCard.astro';
+import Icon from '../../components/Icon.astro';
+import { doosan, others } from '../../data/grades';
+import blocks from '../../assets/photos/doosan-blocks.jpg';
+const types = ['All', 'Doosan', ...new Set(others.map((g) => g.type))];
+---
+<Base title="Products | BS STEEL TRADERS LLP, Mumbai" description="Doosan plastic mould steel, C45, P20, P20+Ni, 4140, EN36C, 20MnCr5 and 16MnCr5. Search by grade name or by DIN, AISI, JIS or EN number.">
+  <PageHead title="Products" img={blocks} at="50% 34%" text="Click any grade for its uses, hardness, chemistry and equivalent grades." />
+
+  <section class="section band">
+    <div class="wrap">
+      <div id="find" class="tools" role="search">
+        <label for="q">Find a grade</label>
+        <div class="box"><Icon name="search" size={22} /><input id="q" type="search" placeholder="Try 2738, EN19 or S45C" autocomplete="off" /></div>
+        <div class="chips" role="group" aria-label="Show">{types.map((t, i) => <button type="button" data-type={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
+      </div>
+      <p class="count" role="status" aria-live="polite"></p>
+
+      <div class="group"><h2>Doosan Plastic Mould Steel</h2><div class="cards">{doosan.map((g) => <GradeCard grade={g} />)}</div></div>
+      <div class="group"><h2>Other steels</h2><div class="cards small">{others.map((g) => <GradeCard grade={g} />)}</div></div>
+
+      <div class="none" hidden>
+        <h2>That grade is not on our list</h2>
+        <p>Send us the grade and size anyway. We will tell you if we can get it, or suggest the nearest one.</p>
+        <a class="btn hot" href="/contact/#enquiry">Send enquiry <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chips button')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.card')];
+  const groups = [...document.querySelectorAll<HTMLElement>('.group')];
+  const none = document.querySelector<HTMLElement>('.none')!;
+  const count = document.querySelector<HTMLElement>('.count')!;
+  let type = 'All';
+
+  const apply = () => {
+    const q = input.value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    let n = 0;
+    cards.forEach((c) => {
+      const ok = (type === 'All' || c.dataset.type === type) && (!q || c.dataset.find!.includes(q));
+      c.hidden = !ok;
+      if (ok) n++;
+    });
+    groups.forEach((g) => (g.hidden = !g.querySelector('.card:not([hidden])')));
+    none.hidden = n > 0;
+    count.textContent = q || type !== 'All' ? `${n} ${n === 1 ? 'grade' : 'grades'} found` : '';
+  };
+  chips.forEach((b) => b.addEventListener('click', () => {
+    type = b.dataset.type!;
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    apply();
+  }));
+  input.addEventListener('input', () => {
+    if (type !== 'All') { type = 'All'; chips.forEach((x, i) => x.setAttribute('aria-pressed', String(i === 0))); }
+    apply();
+  });
+
+  // Arriving from the homepage search, or from the search icon in the menu.
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) { input.value = q; apply(); document.querySelector('#find')!.scrollIntoView(); }
+  const focusFind = () => { if (location.hash === '#find') input.focus({ preventScroll: true }); };
+  addEventListener('hashchange', focusFind);
+  focusFind();
+</script>
+
+<style>
+  .tools { background: #fff; padding: 28px 30px; border-top: 5px solid var(--accent); display: grid; grid-template-columns: auto 1fr; gap: 18px 26px; align-items: center; }
+  .tools label { font: 700 32px/1 var(--head); }
+  .box { display: flex; align-items: center; gap: 12px; border: 2px solid var(--ink); padding-inline: 14px; }
+  .box:focus-within { border-color: var(--blue); outline: 3px solid #7fb4e6; }
+  .box input { flex: 1; min-width: 0; height: 52px; border: 0; background: none; font: 500 19px Barlow, Arial, sans-serif; color: var(--ink); }
+  .box input:focus { outline: 0; }
+  .chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button { min-height: 44px; padding: 8px 18px; border: 1px solid #7d8791; background: #fff; color: var(--ink); font: 500 17px Barlow, Arial, sans-serif; cursor: pointer; }
+  .chips button:hover { border-color: var(--ink); background: var(--row); }
+  .chips button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .count { margin-top: 24px; font-weight: 600; }
+  .count:empty { display: none; }
+  .group { margin-top: 44px; }
+  .group h2 { font-size: 42px; margin-bottom: 24px; }
+  .none { margin-top: 44px; }
+  .none p { margin: 14px 0 24px; }
+  @media (max-width: 760px) { .tools { grid-template-columns: 1fr; padding: 22px 18px; } }
+</style>

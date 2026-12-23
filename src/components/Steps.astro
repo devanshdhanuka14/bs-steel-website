@@ -1,0 +1,47 @@
+---
+// Doosan's process photos. "strip" is the expanding row on the homepage, "full" the page version.
+import { Image } from 'astro:assets';
+import { steps } from '../data/photos';
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+---
+<ol class:list={[full ? 'full' : 'strip']}>
+  {steps.map((s, i) => (
+    <li tabindex={full ? undefined : 0}>
+      <Image src={s.img} alt="" widths={[Math.min(400, s.img.width), Math.min(800, s.img.width)]} sizes={full ? '(max-width: 760px) 100vw, 420px' : '460px'} style={`object-position:${s.at}`} />
+      <div><b>{i + 1}</b><span class="t">{s.text}</span><span class="d">{s.detail}</span></div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol { list-style: none; margin: 0; padding: 0; }
+  b { font: 700 26px/1 var(--head); color: var(--accent); }
+  .t { font: 700 24px/1.1 var(--head); }
+
+  .strip { display: flex; gap: 6px; height: 440px; }
+  .strip li { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; transition: flex-grow .5s cubic-bezier(.2,.7,.2,1); background: #000; }
+  .strip :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .strip li::after { content: ''; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(8 13 18 / .92)); }
+  .strip div { position: absolute; z-index: 1; inset: auto 14px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .strip .t { font-size: 22px; }
+  .strip .d { width: 300px; font-size: 17px; line-height: 1.4; opacity: 0; max-height: 0; transition: opacity .25s, max-height .5s; }
+  @media (min-width: 1001px) {
+    .strip li:first-child { flex-grow: 2.9; }
+    .strip:is(:hover, :focus-within) li:first-child { flex-grow: 1; }
+    .strip li:is(:hover, :focus-visible), .strip:is(:hover, :focus-within) li:first-child:is(:hover, :focus-visible) { flex-grow: 2.9; }
+    .strip li:first-child .d { opacity: 1; max-height: 100px; }
+    .strip:is(:hover, :focus-within) li .d { opacity: 0; max-height: 0; }
+    .strip li:is(:hover, :focus-visible) .d, .strip:is(:hover, :focus-within) li:first-child:is(:hover, :focus-visible) .d { opacity: 1; max-height: 100px; transition-delay: .18s; }
+  }
+  @media (max-width: 1000px) {
+    .strip { height: 380px; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .strip li { flex: 0 0 min(280px, 76vw); scroll-snap-align: start; }
+    .strip .d { opacity: 1; max-height: none; width: auto; }
+  }
+
+  .full { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 40px 28px; }
+  .full :global(img) { width: 100%; height: 230px; object-fit: cover; }
+  .full div { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin-top: 16px; align-items: baseline; }
+  .full .d { grid-column: 2; }
+</style>

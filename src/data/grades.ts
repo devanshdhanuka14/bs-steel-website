@@ -1,5 +1,5 @@
 // Every steel on the site. To add a grade, copy one block and edit it:
-// its page, the homepage table, the menu, the footer and the form all update.
+// its page, its card, the search, the menu, the footer and the form all update.
 
 export type Row = [label: string, value: string];
 

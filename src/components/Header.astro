@@ -1,84 +1,156 @@
 ---
 import Logo from './Logo.astro';
+import Icon from './Icon.astro';
 import { site, show, telLink, landlineLink, mailLink } from '../data/site';
 import { doosan, others, menuLabel } from '../data/grades';
 const path = Astro.url.pathname;
+const on = (p: string) => (path === p ? 'page' : undefined);
+const inProducts = path.startsWith('/products/') || path.startsWith('/grades/');
 ---
 <div class="dark top">
   <div class="wrap">
-    <span class="contacts"><span class="calls"><a href={landlineLink}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>{site.landline}</a><a href={telLink}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>{show.phone}</a></span><a href={mailLink}><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 4v10h16V8l-8 5-8-5zm0-2 8 5 8-5H4z"/></svg>{show.email}</a></span>
+    <span class="contacts"><span class="calls"><a href={landlineLink}><Icon name="phone" size={16} />{site.landline}</a><a href={telLink}><Icon name="phone" size={16} />{show.phone}</a></span><a href={mailLink}><Icon name="mail" size={17} />{show.email}</a></span>
   </div>
 </div>
 <header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label={`${site.name}, home`}><Logo /><span>{site.name}</span></a>
-    <nav aria-label="Main">
-      <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><i></i><span>Menu</span></button>
+    <nav id="nav" aria-label="Main">
+      <a href="/" aria-current={on('/')}>Home</a>
       <details name="menu">
-        <summary>Products<svg width="11" height="7" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></summary>
+        <summary class:list={[{ here: inProducts }]}>Products<svg width="11" height="7" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></summary>
         <div class="menu">
-          <div><strong>Doosan</strong>{doosan.map((g) => <a href={`/grades/${g.slug}/`}>{menuLabel(g)}</a>)}</div>
-          <div><strong>Other steels</strong>{others.map((g) => <a href={`/grades/${g.slug}/`}>{menuLabel(g)}</a>)}</div>
+          <div class="cols">
+            <div><strong>Doosan mould steel</strong>{doosan.map((g) => <a href={`/grades/${g.slug}/`} aria-current={on(`/grades/${g.slug}/`)}><span>{menuLabel(g)}</span><small>{g.hardness}</small></a>)}</div>
+            <div><strong>Other steels</strong>{others.map((g) => <a href={`/grades/${g.slug}/`} aria-current={on(`/grades/${g.slug}/`)}><span>{menuLabel(g)}</span><small>{g.type}</small></a>)}</div>
+          </div>
+          <a class="all" href="/products/">See all products <Icon name="arrow" /></a>
         </div>
       </details>
-      <a href="/#doosan">Doosan</a>
-      <a href="/#supply">Cutting and supply</a>
-      <a class="cta" href="/#contact">Send enquiry</a>
+      <a href="/doosan/" aria-current={on('/doosan/')}>About Doosan</a>
+      <a href="/cutting/" aria-current={on('/cutting/')}>Cutting and supply</a>
+      <a href="/contact/" aria-current={on('/contact/')}>Contact</a>
+      <a class="find" href="/products/#find" aria-label="Find a grade"><Icon name="search" size={22} /><span>Find a grade</span></a>
+      <a class="cta" href="/contact/#enquiry">Send enquiry</a>
     </nav>
   </div>
 </header>
 
 <script>
-  // Close the Products menu on Escape, on an outside click, or after choosing a link.
-  const menu = document.querySelector<HTMLDetailsElement>('header details');
-  if (menu) {
-    document.addEventListener('click', (e) => {
-      const t = e.target as Element;
-      if (menu.open && (!menu.contains(t) || t.closest('.menu a'))) menu.open = false;
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
-    });
-  }
+  const header = document.querySelector('header')!;
+  const menu = header.querySelector('details')!;
+  const burger = header.querySelector<HTMLButtonElement>('.burger')!;
+  const summary = menu.querySelector('summary')!;
+  const wide = matchMedia('(min-width: 1081px)');
+
+  const setNav = (open: boolean) => {
+    header.classList.toggle('open', open);
+    document.body.classList.toggle('nav-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.querySelector('span')!.textContent = open ? 'Close' : 'Menu';
+  };
+  burger.addEventListener('click', () => setNav(!header.classList.contains('open')));
+  wide.addEventListener('change', () => { setNav(false); menu.open = false; });
+  header.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => { setNav(false); menu.open = false; }));
+
+  // With a mouse, Products opens on hover. Touch and keyboard use a tap or Enter.
+  let timer = 0;
+  let hovered = false;
+  menu.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse' || !wide.matches) return;
+    clearTimeout(timer);
+    if (!menu.open) { menu.open = true; hovered = true; }
+  });
+  menu.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || !wide.matches) return;
+    timer = window.setTimeout(() => { menu.open = false; hovered = false; }, 180);
+  });
+  summary.addEventListener('click', (e) => { if (hovered) { e.preventDefault(); hovered = false; } });
+
+  document.addEventListener('click', (e) => { if (wide.matches && menu.open && !menu.contains(e.target as Element)) menu.open = false; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (menu.open) { menu.open = false; summary.focus(); }
+    else if (header.classList.contains('open')) { setNav(false); burger.focus(); }
+  });
 </script>
 
 <style>
   .top { font-size: 15px; }
-  .top .wrap { display: flex; flex-wrap: wrap; justify-content: flex-end; padding-block: 10px; }
-  .contacts { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-  .calls { display: flex; gap: 20px; white-space: nowrap; }
+  .top .wrap { display: flex; justify-content: flex-end; padding-block: 9px; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .calls { display: flex; gap: 22px; white-space: nowrap; }
   .contacts a { display: inline-flex; align-items: center; gap: 7px; }
-  header { position: relative; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
-  .bar { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; column-gap: 24px; }
-  .brand { display: flex; align-items: center; gap: 14px; padding-block: 16px; color: var(--ink); }
-  .brand span { font: 700 31px/1 var(--head); white-space: nowrap; }
-  nav { display: flex; flex-wrap: wrap; align-items: stretch; font-size: 17px; font-weight: 500; }
-  nav > a, summary { display: flex; align-items: center; gap: 8px; padding: 12px 16px; color: var(--ink); cursor: pointer; min-height: 48px; }
-  nav > a:hover, summary:hover, details[open] summary { color: var(--blue); }
+  .contacts :global(svg) { color: var(--accent); }
+
+  header { position: sticky; top: 0; z-index: 10; background: #fff; box-shadow: 0 1px 0 var(--line), 0 6px 20px rgb(16 26 36 / .07); }
+  .bar { display: flex; align-items: stretch; justify-content: space-between; column-gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 13px; padding-block: 14px; color: var(--ink); }
+  .brand span { font: 700 29px/1 var(--head); white-space: nowrap; }
+  .brand :global(svg) { height: 44px; width: auto; }
+  nav { display: flex; align-items: stretch; font-size: 17px; font-weight: 500; }
+  nav > a, summary { position: relative; display: flex; align-items: center; gap: 8px; padding: 12px 14px; color: var(--ink); cursor: pointer; min-height: 48px; white-space: nowrap; }
   summary { list-style: none; height: 100%; }
   summary::-webkit-details-marker { display: none; }
-  details { position: relative; }
-  .cta { background: var(--blue); color: #fff !important; font-weight: 600; padding-inline: 32px !important; margin-left: 14px; }
-  .cta:hover { background: var(--blue-dark); }
-  .menu { position: absolute; top: 100%; left: 0; width: 460px; display: grid; grid-template-columns: 1fr 1fr; align-items: start; padding-block: 14px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--blue); }
-  .menu div { display: flex; flex-direction: column; }
-  .menu div + div { border-left: 1px solid var(--line); }
-  .menu strong { font: 700 21px/1.4 var(--head); padding: 2px 20px 6px; }
-  .menu a { color: var(--ink); padding: 8px 20px; }
-  .menu a:hover { background: var(--row); color: var(--blue); }
+  summary svg { transition: transform .2s; }
+  details[open] summary svg { transform: rotate(180deg); }
+  nav > a:not(.cta, .find)::after, summary::after { content: ''; position: absolute; inset: auto 14px 0; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  nav > a:hover::after, summary:hover::after, details[open] summary::after, nav > a[aria-current]::after, summary.here::after { transform: scaleX(1) !important; }
+  .find span { display: none; }
+  .cta { align-self: center; background: var(--accent); font-weight: 600; padding: 10px 22px !important; margin-left: 8px; transition: background .2s; }
+  .cta:hover { background: var(--accent-dark); color: var(--ink); }
+
+  .menu a { color: var(--ink); }
+  .menu .cols a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 12px; margin-inline: -12px; }
+  .menu small { font-size: 15px; font-weight: 400; color: var(--muted); }
+  .menu .cols a:hover, .menu .cols a[aria-current] { background: var(--row); color: var(--blue); }
+  .menu strong { display: block; font: 700 23px/1.3 var(--head); margin-bottom: 6px; }
+  .menu .all { display: flex; align-items: center; justify-content: space-between; background: var(--ink); color: #fff; font-weight: 600; padding: 14px 26px; }
+  .menu .all:hover { background: var(--accent); color: var(--ink); }
+
+  .burger { display: none; }
+
+  @media (min-width: 1081px) {
+    details { position: relative; }
+    .menu { position: absolute; top: 100%; left: -40px; width: 680px; background: #fff; box-shadow: 0 22px 44px rgb(16 26 36 / .22); animation: drop .2s ease-out; }
+    .cols { display: grid; grid-template-columns: 1fr 1.15fr; gap: 0 52px; padding: 24px 26px 22px; }
+  }
+  @keyframes drop { from { opacity: 0; transform: translateY(8px); } }
+
+  @media (min-width: 1081px) and (max-width: 1240px) {
+    .brand span { font-size: 24px; }
+    nav { font-size: 16px; }
+    nav > a, summary { padding-inline: 10px; }
+    nav > a:not(.cta, .find)::after, summary::after { inset-inline: 10px; }
+  }
 
   @media (max-width: 1080px) {
-    nav > a:first-child { padding-left: 0; }
-  }
-  @media (max-width: 760px) {
     .top .wrap { justify-content: flex-start; }
-    nav { width: 100%; }
-    nav > a:first-child { display: none; }
-    nav > a, summary { padding-inline: 0 14px; font-size: 16px; }
-    .cta { margin: 0 0 14px; width: 100%; justify-content: center; padding-inline: 20px !important; }
-    details { position: static; }
-    .menu { left: 12px; right: 12px; width: auto; }
-    .menu a, .menu strong { padding-inline: 16px; }
-    .brand span { font-size: 26px; }
+    .burger { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 10px 0; min-width: 48px; font: 600 17px/1 Barlow, Arial, sans-serif; color: var(--ink); cursor: pointer; }
+    .burger i { position: relative; width: 26px; height: 16px; border-block: 3px solid; transition: border-color .15s; }
+    .burger i::before, .burger i::after { content: ''; position: absolute; inset: 3.5px 0 auto; height: 3px; background: currentColor; transition: transform .2s; }
+    .open .burger i { border-color: transparent; }
+    .open .burger i::before { transform: rotate(45deg); }
+    .open .burger i::after { transform: rotate(-45deg); }
+    nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; background: #fff; border-top: 1px solid var(--line); padding: 4px 32px 24px; max-height: calc(100dvh - 76px); overflow-y: auto; font-size: 19px; box-shadow: 0 20px 30px rgb(16 26 36 / .2); }
+    .open nav { display: flex; }
+    nav > a, summary { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    summary { justify-content: space-between; }
+    nav > a::after, summary::after { display: none; }
+    nav > a[aria-current], summary.here { color: var(--blue); font-weight: 600; }
+    .cols { padding: 14px 0 6px 14px; display: grid; gap: 18px; }
+    .menu .cols a { padding-block: 10px; margin: 0; padding-inline: 0; }
+    .find span { display: inline; }
+    .cta { align-self: stretch; justify-content: center; margin: 18px 0 0; border: 0; padding: 14px !important; }
   }
+  @media (max-width: 480px) {
+    nav { padding-inline: 20px; }
+    .brand { gap: 10px; }
+    .brand span { font-size: 22px; }
+    .brand :global(svg) { height: 36px; }
+    .burger span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .burger { justify-content: flex-end; }
+  }
+  @media (max-width: 350px) { .brand span { font-size: 19px; } .brand :global(svg) { height: 30px; } .bar { column-gap: 8px; } }
 </style>

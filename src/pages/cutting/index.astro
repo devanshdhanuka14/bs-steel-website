@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
+import { stockPhoto } from '../../data/photos';
+import blocks from '../../assets/photos/doosan-blocks.jpg';
+const saw = stockPhoto('bandsaw') ?? blocks;
+---
+<Base title="Cutting and supply | BS STEEL TRADERS LLP, Mumbai" description="Steel cut to your size on our own band saws in Goregaon East, Mumbai, with no minimum order. Full blocks also supplied.">
+  <PageHead title="Cutting and supply" img={saw} at="100% 60%" text="Steel cut to your size in Goregaon East, with no minimum order." />
+
+  <section class="section">
+    <div class="wrap rows">
+      <div data-reveal><h2>Cut pieces</h2><p>We cut on our own band saws in Goregaon East. There is no minimum order, so a single small piece is fine.</p></div>
+      <div data-reveal><h2>Full blocks</h2><p>If you do your own cutting and machining, we supply the full block as it comes from the mill.</p></div>
+      <div data-reveal><h2>Test certificates</h2><p>Doosan material is supplied with the mill test certificate.</p></div>
+      <div data-reveal><h2>Help with the grade</h2><p>Tell us the part, the plastic and the finish you need, and we will suggest a grade.</p></div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap ask">
+      <div>
+        <h2>What to send us for a price</h2>
+        <ul>
+          <li><strong>Plates and blocks:</strong> grade, thickness, width, length and number of pieces</li>
+          <li><strong>Round bars:</strong> grade, diameter, length and number of pieces</li>
+        </ul>
+      </div>
+      <div class="btns"><a class="btn hot" href="/contact/#enquiry">Send your size <Icon name="arrow" /></a><a class="btn ghost" href="/products/">See all products</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 0 72px; }
+  .rows > div { padding: 32px 0 40px; border-top: 2px solid var(--ink); }
+  .rows h2 { font-size: 40px; }
+  .rows p { margin-top: 12px; font-size: 20px; }
+  .ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 60px; }
+  .ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
+  .ghost:hover { background: var(--ink); border-color: var(--ink); }
+  ul { margin: 20px 0 0; padding-left: 22px; line-height: 1.8; }
+</style>
