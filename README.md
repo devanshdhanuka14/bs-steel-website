@@ -19,7 +19,7 @@ Static site built with [Astro](https://astro.build). No server or database.
 
 ## Stock photos
 
-Add these two files to `src/assets/photos/` and they appear on the homepage:
+Free Pexels photos. Replace a file to change the picture, or delete it to hide the picture:
 
 - `stock-bandsaw.jpg`: https://www.pexels.com/photo/industrial-metal-cutting-machine-in-operation-36522038/
 - `stock-gears.jpg`: https://www.pexels.com/photo/close-up-view-of-auto-mechanical-gears-7568428/
@@ -30,5 +30,5 @@ Build command `npm run build`, deploy command `npx wrangler deploy`. Settings ar
 
 ## At launch
 
-In `src/data/site.ts`, fill in the contact details, set `url` to the real domain and set `live` to `true`.
+In `src/data/site.ts`, check the contact details, set `url` to the real domain and set `live` to `true`.
 Until then the site asks search engines not to list it.

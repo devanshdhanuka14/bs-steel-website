@@ -9,19 +9,19 @@ export const site = {
   // false = search engines are told not to list the site. Set to true at launch.
   live: false,
 
-  phone: '', // e.g. '+91 98765 43210'
-  whatsapp: '', // digits only, with country code, e.g. '919876543210'
-  email: '',
-  address: [] as string[], // one entry per line
-  gstin: '',
-  mapEmbedUrl: '', // Google Maps > Share > Embed a map > the src link
+  phone: '+91 93222 44704', // e.g. '+91 98765 43210'
+  whatsapp: '919322244704', // digits only, with country code, e.g. '919876543210'
+  email: 'djsteelinda@gmail.com',
+  address: ['No. 4, Kamaldeep Industrial Estate', 'Sonawala X Road No. 2, Goregaon (E)', 'Mumbai 400063, India'] as string[], // one entry per line
+  gstin: '', // hidden on the site while empty
+  mapEmbedUrl:
+    'https://www.google.com/maps?q=Kamaldeep+Industrial+Estate,+Sonawala+Cross+Road+No.+2,+Goregaon+East,+Mumbai+400063&output=embed',
 };
 
 export const show = {
   phone: site.phone || '[phone number]',
   email: site.email || '[email]',
   address: site.address.length ? site.address : ['[Gala number, industrial estate]', 'Goregaon East, Mumbai [PIN]'],
-  gstin: site.gstin || '[GSTIN]',
 };
 
 export const telLink = site.phone ? `tel:${site.phone.replace(/[^+\d]/g, '')}` : '/#contact';
