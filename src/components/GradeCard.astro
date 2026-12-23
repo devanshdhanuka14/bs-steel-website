@@ -46,8 +46,9 @@ const find = [...new Set(words.map(norm).filter(Boolean))].join('|');
     .body { padding: 18px 20px 0; }
     .go { margin-inline: -20px; padding-inline: 20px; }
     .plain .body { padding: 16px 14px 0; }
-    .plain strong { font-size: 29px; }
-    .plain .use { margin: 10px 0 16px; font-size: 16px; }
-    .plain .go { margin-inline: -14px; padding: 12px 14px; font-size: 16px; }
+    .plain strong { font-size: clamp(24px, 7.4vw, 29px); }
+    .plain .use { margin: 10px 0 16px; font-size: 16px; overflow-wrap: anywhere; }
+    .plain { min-width: 0; }
+    .plain .go { margin-inline: -14px; padding: 12px 14px; font-size: clamp(14px, 4.2vw, 16px); }
   }
 </style>
