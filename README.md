@@ -1,4 +1,4 @@
-# B.S. Steel website
+# B.S. Steel Traders website
 
 Static site built with [Astro](https://astro.build). No server or database.
 

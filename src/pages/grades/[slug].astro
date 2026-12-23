@@ -16,7 +16,7 @@ const label = menuLabel(g);
 const enquire = `/?grade=${g.slug}#contact`;
 const title = isDoosan ? `${g.name} Doosan plastic mould steel` : g.title;
 ---
-<Base title={`${title} | B.S. Steel, Mumbai`} description={`${g.intro.split('. ')[0].replace(/\.$/, '')}. Cut to size in Mumbai, with no minimum order.`} whatsappText={`Hello, I have an enquiry for ${label}.`}>
+<Base title={`${title} | B.S. Steel Traders, Mumbai`} description={`${g.intro.split('. ')[0].replace(/\.$/, '')}. Cut to size in Mumbai, with no minimum order.`} whatsappText={`Hello, I have an enquiry for ${label}.`}>
   <section class:list={['dark', 'banner', { photo: isDoosan }]}>
     {isDoosan && <Image class="bg" src={press} alt="" widths={[640, 1100, 1642]} sizes="100vw" loading="eager" />}
     <div class="wrap">
