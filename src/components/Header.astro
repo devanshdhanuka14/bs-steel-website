@@ -7,7 +7,7 @@ const path = Astro.url.pathname;
 <div class="dark top">
   <div class="wrap">
     <span>Goregaon East, Mumbai</span>
-    <span class="contacts"><span class="calls">Call: <a href={landlineLink}>{site.landline}</a> / <a href={telLink}>{show.phone}</a></span><a href={mailLink}>Email: {show.email}</a></span>
+    <span class="contacts"><span class="calls"><a href={landlineLink}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>{site.landline}</a><a href={telLink}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>{show.phone}</a></span><a href={mailLink}>Email: {show.email}</a></span>
   </div>
 </div>
 <header>
@@ -47,7 +47,8 @@ const path = Astro.url.pathname;
   .top { font-size: 15px; }
   .top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding-block: 10px; }
   .contacts { display: flex; flex-wrap: wrap; gap: 6px 28px; }
-  .calls { white-space: nowrap; }
+  .calls { display: flex; gap: 20px; white-space: nowrap; }
+  .calls a { display: inline-flex; align-items: center; gap: 7px; }
   header { position: relative; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
   .bar { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; column-gap: 24px; }
   .brand { display: flex; align-items: center; gap: 14px; padding-block: 16px; color: var(--ink); }
