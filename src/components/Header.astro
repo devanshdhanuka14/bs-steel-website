@@ -70,6 +70,7 @@ const path = Astro.url.pathname;
     nav > a:first-child { padding-left: 0; }
   }
   @media (max-width: 760px) {
+    .top .wrap > span:first-child { display: none; }
     nav { width: 100%; }
     nav > a:first-child { display: none; }
     nav > a, summary { padding-inline: 0 22px; }
