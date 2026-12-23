@@ -1,13 +1,13 @@
 ---
 import Logo from './Logo.astro';
-import { site, show, telLink, mailLink } from '../data/site';
+import { site, show, telLink, landlineLink, mailLink } from '../data/site';
 import { doosan, others, menuLabel } from '../data/grades';
 const path = Astro.url.pathname;
 ---
 <div class="dark top">
   <div class="wrap">
     <span>Goregaon East, Mumbai</span>
-    <span class="contacts"><a href={telLink}>Call: {show.phone}</a><a href={mailLink}>Email: {show.email}</a></span>
+    <span class="contacts"><span class="calls">Call: <a href={landlineLink}>{site.landline}</a> / <a href={telLink}>{show.phone}</a></span><a href={mailLink}>Email: {show.email}</a></span>
   </div>
 </div>
 <header>
@@ -47,6 +47,7 @@ const path = Astro.url.pathname;
   .top { font-size: 15px; }
   .top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding-block: 10px; }
   .contacts { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+  .calls { white-space: nowrap; }
   header { position: relative; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
   .bar { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; column-gap: 24px; }
   .brand { display: flex; align-items: center; gap: 14px; padding-block: 16px; color: var(--ink); }

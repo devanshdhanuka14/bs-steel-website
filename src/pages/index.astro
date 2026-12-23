@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import { doosan, others } from '../data/grades';
-import { site, show, telLink, mailLink } from '../data/site';
+import { site, show, telLink, landlineLink, mailLink } from '../data/site';
 import { stockPhoto } from '../data/photos';
 import blocks from '../assets/photos/doosan-blocks.jpg';
 import furnace from '../assets/photos/doosan-furnace.jpg';
@@ -109,7 +109,8 @@ const saw = stockPhoto('bandsaw');
       <div class="info">
         <h2>Send an enquiry</h2>
         <p>Tell us the grade, size and quantity. We will check stock and send you a price.</p>
-        <p><strong>Phone and WhatsApp</strong><br /><a href={telLink}>{show.phone}</a></p>
+        <p><strong>Office landline</strong><br /><a href={landlineLink}>{site.landline}</a></p>
+        <p><strong>Mobile and WhatsApp</strong><br /><a href={telLink}>{show.phone}</a></p>
         <p><strong>Email</strong><br /><a href={mailLink}>{show.email}</a></p>
         <address><strong>Address</strong>{show.address.map((l) => <div>{l}</div>)}</address>
       </div>

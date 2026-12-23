@@ -10,6 +10,7 @@ export const site = {
   live: false,
 
   phone: '+91 93222 44704', // e.g. '+91 98765 43210'
+  landline: '+91 22 4924 4477', // office number
   whatsapp: '919322244704', // digits only, with country code, e.g. '919876543210'
   email: 'djsteelindia@gmail.com',
   address: ['No. 4, Kamaldeep Industrial Estate', 'Sonawala X Road No. 2, Goregaon (E)', 'Mumbai 400063, India'] as string[], // one entry per line
@@ -25,6 +26,7 @@ export const show = {
 };
 
 export const telLink = site.phone ? `tel:${site.phone.replace(/[^+\d]/g, '')}` : '/#contact';
+export const landlineLink = `tel:${site.landline.replace(/[^+\d]/g, '')}`;
 export const mailLink = site.email ? `mailto:${site.email}` : '/#contact';
 
 export function whatsappLink(message = 'Hello, I have an enquiry.') {
