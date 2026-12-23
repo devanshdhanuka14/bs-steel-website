@@ -20,6 +20,10 @@ export interface Grade {
   mechanical?: Row[];
   composition?: Row[];
   compositionNote?: string;
+  compositionHeading?: string;
+  roundsComposition?: Row[]; // when round bars follow a different standard
+  roundsNote?: string;
+  sizeAsk?: string; // what to send for a price
   equivalents: Row[];
   welding?: Row[];
   next: { heading: string; html: string };
@@ -205,13 +209,14 @@ export const grades: Grade[] = [
   {
     slug: 'c45',
     name: 'C45',
+    menuName: 'C45 plates and rounds',
     title: 'C45 carbon steel',
     group: 'other',
     type: 'Carbon steel',
     alsoKnownAs: '1.0503, AISI 1045',
     shortUse: 'Machine parts, shafts, base plates',
     intro:
-      'C45 is a medium carbon steel with about 0.45% carbon. It is stronger than mild steel, machines well and costs less than alloy steel, which is why it is used for so many general engineering parts.',
+      'C45 is a medium carbon steel with about 0.45% carbon. It is stronger than mild steel, machines well and costs less than alloy steel, which is why it is used for so many general engineering parts. We supply it as plates and as round bars.',
     pointsHeading: 'Good to know',
     points: [
       'The surface can be flame or induction hardened',
@@ -226,8 +231,18 @@ export const grades: Grade[] = [
       ['Phosphorus (P)', '0.045 max'],
       ['Sulphur (S)', '0.045 max'],
     ],
-    compositionNote: 'As per EN 10083-2.',
-    equivalents: [['DIN / EN number', '1.0503'], ['AISI / SAE', '1045'], ['JIS', 'S45C'], ['BS', '080M46']],
+    compositionHeading: 'Chemical composition, plates',
+    compositionNote: 'As per EN 10083-2. Our plates are certified to SAE 1045 (ASTM A830).',
+    roundsComposition: [
+      ['Carbon (C)', '0.40 to 0.50'],
+      ['Manganese (Mn)', '0.60 to 0.90'],
+      ['Silicon (Si)', '0.10 to 0.35'],
+      ['Phosphorus (P)', '0.035 max'],
+      ['Sulphur (S)', '0.035 max'],
+    ],
+    roundsNote: 'As per IS 1875, grade 45C8.',
+    sizeAsk: 'For plates, send the thickness, width and length. For rounds, send the diameter and length.',
+    equivalents: [['DIN / EN number', '1.0503'], ['AISI / SAE', '1045'], ['JIS', 'S45C'], ['BS', '080M46'], ['IS', '45C8']],
     next: {
       heading: 'Need more strength?',
       html: `${link('4140', '4140 round bars')} are tougher and harden deeper. For parts with a hard surface and a tough core, look at ${link('20mncr5', '20MnCr5')}, ${link('16mncr5', '16MnCr5')} or ${link('en36c', 'EN36C')}.`,
@@ -259,7 +274,7 @@ export const grades: Grade[] = [
       ['Molybdenum (Mo)', '0.15 to 0.25'],
     ],
     compositionNote: 'Standard values for 1.2311.',
-    equivalents: [['DIN / EN number', '1.2311'], ['DIN name', '40CrMnMo7'], ['AISI', 'P20'], ['Usual hardness', '280 to 325 HB, about 30 to 34 HRC']],
+    equivalents: [['DIN / EN number', '1.2311'], ['DIN name', '40CrMnMo7'], ['AISI', 'P20'], ['Usual hardness', '29 to 36 HRC']],
     next: {
       heading: 'Making a bigger or better mould?',
       html: `For thick blocks look at ${link('p20-ni', 'P20+Ni (1.2738)')}. For longer tool life and cleaner steel, look at Doosan ${link('hp4a-d1', 'HP4A(D1)')}, which is improved from 1.2311.`,
@@ -318,12 +333,15 @@ export const grades: Grade[] = [
     uses: ['Shafts, spindles and axles', 'Bolts and studs', 'Gears and couplings'],
     composition: [
       ['Carbon (C)', '0.38 to 0.43'],
-      ['Silicon (Si)', '0.15 to 0.35'],
+      ['Silicon (Si)', '0.15 to 0.30'],
       ['Manganese (Mn)', '0.75 to 1.00'],
       ['Chromium (Cr)', '0.80 to 1.10'],
       ['Molybdenum (Mo)', '0.15 to 0.25'],
+      ['Phosphorus (P)', '0.035 max'],
+      ['Sulphur (S)', '0.035 max'],
     ],
-    compositionNote: 'Standard values for AISI 4140.',
+    compositionNote: 'SAE 4140, as per our mill test certificate.',
+    sizeAsk: 'Send the diameter, length and number of pieces.',
     equivalents: [['DIN / EN number', '1.7225'], ['DIN name', '42CrMo4'], ['JIS', 'SCM440'], ['BS', 'EN19']],
     next: {
       heading: 'Making gears?',
@@ -356,6 +374,7 @@ export const grades: Grade[] = [
       ['Molybdenum (Mo)', '0.10 to 0.25'],
     ],
     compositionNote: 'Standard values for EN36C.',
+    sizeAsk: 'Send the size, length and number of pieces.',
     equivalents: [['BS', 'EN36C'], ['AISI, nearest', '9310']],
     next: {
       heading: 'Lighter loads?',
@@ -376,22 +395,23 @@ export const grades: Grade[] = [
     points: [
       'Machine first, then carburise and harden',
       'Surface hardness of about 58 to 60 HRC after case hardening',
-      'Slightly more carbon than 16MnCr5, so the core is stronger',
+      'Hardens a little deeper than 16MnCr5',
     ],
     uses: ['Gears and pinions', 'Pins and cardan joints', 'Shafts that need a hard surface'],
     composition: [
-      ['Carbon (C)', '0.17 to 0.22'],
+      ['Carbon (C)', '0.15 to 0.20'],
       ['Silicon (Si)', '0.40 max'],
-      ['Manganese (Mn)', '1.10 to 1.40'],
-      ['Chromium (Cr)', '1.00 to 1.30'],
-      ['Phosphorus (P)', '0.025 max'],
+      ['Manganese (Mn)', '1.10 to 1.30'],
+      ['Chromium (Cr)', '0.95 to 1.15'],
+      ['Phosphorus (P)', '0.035 max'],
       ['Sulphur (S)', '0.035 max'],
     ],
-    compositionNote: 'As per EN 10084.',
+    compositionNote: 'As per our mill test certificate.',
+    sizeAsk: 'Send the size, length and number of pieces.',
     equivalents: [['DIN / EN number', '1.7147'], ['AISI / SAE', '5120'], ['JIS', 'SMnC420H']],
     next: {
       heading: 'Other case hardening steels',
-      html: `${link('16mncr5', '16MnCr5')} is the lower carbon option. ${link('en36c', 'EN36C')} is the one for heavy loads.`,
+      html: `${link('16mncr5', '16MnCr5')} is a close alternative for smaller parts. ${link('en36c', 'EN36C')} is the one for heavy loads.`,
     },
   },
   {
@@ -408,22 +428,23 @@ export const grades: Grade[] = [
     points: [
       'Machine first, then carburise and harden',
       'Good for small and medium parts',
-      'For a stronger core, use 20MnCr5',
+      '20MnCr5 hardens a little deeper, so use it for bigger parts',
     ],
     uses: ['Gears and pinions', 'Bushes and pins', 'Small shafts'],
     composition: [
-      ['Carbon (C)', '0.14 to 0.19'],
+      ['Carbon (C)', '0.14 to 0.20'],
       ['Silicon (Si)', '0.40 max'],
       ['Manganese (Mn)', '1.00 to 1.30'],
-      ['Chromium (Cr)', '0.80 to 1.10'],
+      ['Chromium (Cr)', '0.95 to 1.15'],
       ['Phosphorus (P)', '0.025 max'],
       ['Sulphur (S)', '0.035 max'],
     ],
-    compositionNote: 'As per EN 10084.',
+    compositionNote: 'As per our mill test certificate.',
+    sizeAsk: 'Send the size, length and number of pieces.',
     equivalents: [['DIN / EN number', '1.7131'], ['AISI / SAE', '5115']],
     next: {
       heading: 'Other case hardening steels',
-      html: `${link('20mncr5', '20MnCr5')} has a stronger core. ${link('en36c', 'EN36C')} is the one for heavy loads.`,
+      html: `${link('20mncr5', '20MnCr5')} hardens a little deeper. ${link('en36c', 'EN36C')} is the one for heavy loads.`,
     },
   },
 ];

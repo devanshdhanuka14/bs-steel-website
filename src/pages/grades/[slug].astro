@@ -16,7 +16,7 @@ const label = menuLabel(g);
 const enquire = `/?grade=${g.slug}#contact`;
 const title = isDoosan ? `${g.name} Doosan plastic mould steel` : g.title;
 ---
-<Base title={`${title} | B.S. Steel Traders, Mumbai`} description={`${g.intro.split('. ')[0].replace(/\.$/, '')}. Cut to size in Mumbai, with no minimum order.`} whatsappText={`Hello, I have an enquiry for ${label}.`}>
+<Base title={`${title} | BS STEEL TRADERS LLP, Mumbai`} description={`${g.intro.split('. ')[0].replace(/\.$/, '')}. Cut to size in Mumbai, with no minimum order.`} whatsappText={`Hello, I have an enquiry for ${label}.`}>
   <section class:list={['dark', 'banner', { photo: isDoosan }]}>
     {isDoosan && <Image class="bg" src={press} alt="" widths={[640, 1100, 1642]} sizes="100vw" loading="eager" />}
     <div class="wrap">
@@ -40,7 +40,7 @@ const title = isDoosan ? `${g.name} Doosan plastic mould steel` : g.title;
         {isDoosan && <Image src={blocks} alt="Doosan mould steel blocks with painted ends" widths={[480, 800]} sizes="(max-width: 1000px) 100vw, 520px" />}
         <div class="ask">
           <h2>Need {g.name} cut to size?</h2>
-          <p>{g.slug === '4140' ? 'Send the diameter, length and number of pieces.' : 'Send the thickness, width, length and number of pieces.'} There is no minimum order.</p>
+          <p>{g.sizeAsk ?? 'Send the thickness, width, length and number of pieces.'} There is no minimum order.</p>
           <a class="btn white" href={enquire}>Ask for a price</a>
         </div>
       </aside>
@@ -52,7 +52,8 @@ const title = isDoosan ? `${g.name} Doosan plastic mould steel` : g.title;
       <h2>Technical data</h2>
       <div class="data">
         {g.mechanical && <SpecTable heading="Mechanical properties" cols={['Property', 'Value']} rows={g.mechanical} />}
-        {g.composition && <SpecTable heading="Chemical composition" cols={['Element', 'Weight %']} rows={g.composition} note={g.compositionNote} />}
+        {g.composition && <SpecTable heading={g.compositionHeading ?? 'Chemical composition'} cols={['Element', 'Weight %']} rows={g.composition} note={g.compositionNote} />}
+        {g.roundsComposition && <SpecTable heading="Chemical composition, round bars" cols={['Element', 'Weight %']} rows={g.roundsComposition} note={g.roundsNote} />}
         <SpecTable heading="Equivalent grades" cols={['Standard', isDoosan ? 'Grade (improved)' : 'Grade']} rows={g.equivalents} />
         {g.welding && <SpecTable heading="Repair welding" cols={['Step', 'Condition']} rows={g.welding} />}
       </div>

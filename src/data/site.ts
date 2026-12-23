@@ -2,7 +2,7 @@
 // Anything left as an empty string shows a [placeholder] on the page.
 
 export const site = {
-  name: 'B.S. Steel Traders',
+  name: 'BS STEEL TRADERS LLP',
   // Change to the real domain once it is bought.
   url: 'https://www.example.com',
 

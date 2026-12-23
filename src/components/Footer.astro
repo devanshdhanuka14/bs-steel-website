@@ -4,7 +4,7 @@ import { doosan, others, menuLabel } from '../data/grades';
 ---
 <footer class="dark">
   <div class="wrap cols">
-    <div><h3 class="name">{site.name}</h3><p>Authorised stockist and dealer of Doosan Enerbility, Korea.</p></div>
+    <div><h3 class="name">{site.name}</h3><p>Authorised stockist and dealer of Doosan Enerbility Co., Ltd, South Korea.</p></div>
     <div><h3>Doosan mould steel</h3><ul>{doosan.map((g) => <li><a href={`/grades/${g.slug}/`}>{menuLabel(g)}</a></li>)}</ul></div>
     <div><h3>Other steels</h3><ul>{others.map((g) => <li><a href={`/grades/${g.slug}/`}>{menuLabel(g)}</a></li>)}</ul></div>
     <div><h3>Company</h3><ul><li><a href="/#doosan">Doosan Enerbility</a></li><li><a href="/#supply">Cutting and supply</a></li><li><a href="/#contact">Contact us</a></li></ul></div>

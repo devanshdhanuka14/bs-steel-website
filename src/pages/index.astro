@@ -29,13 +29,15 @@ const gears = stockPhoto('gears');
 const saw = stockPhoto('bandsaw');
 ---
 <Base
-  title="B.S. Steel"
-  description="Authorised stockist and dealer of Doosan Enerbility, Korea. HP4A, HP4MA(D2), HP4MA(D2)_HH, DPX1, plus C45, P20, 4140, EN36C, 20MnCr5 and 16MnCr5. Cut to size, no minimum order."
+  title="BS STEEL TRADERS LLP"
+  description="Authorised stockist and dealer of Doosan Enerbility Co., Ltd, South Korea. HP4A, HP4MA(D2), HP4MA(D2)_HH, DPX1, plus C45, P20, 4140, EN36C, 20MnCr5 and 16MnCr5. Cut to size, no minimum order."
 >
   <section class="hero">
     <div class="copy">
-      <h1>Doosan plastic mould steel in Mumbai</h1>
-      <p>B.S. Steel Traders is an authorised stockist and dealer of Doosan Enerbility, Korea. We also supply C45, P20, 4140, EN36C and MnCr5 steels. Cut to your size, with no minimum order.</p>
+      <h1>Doosan Plastic Mould Steel in Mumbai</h1>
+      <p>BS STEEL TRADERS LLP is an authorised stockist and dealer of Plastic Mould Steel and Tool Steel for Doosan Enerbility Co., Ltd, South Korea.</p>
+      <p>All the pieces in Doosan have low and controlled carbon, which provides better segregation levels when compared to European brands. This means better polishability (up to 1 micron is achievable using diamond paste) and machinability. We assure you that steel supplied by us will be 100% ultrasonically OK and will be free from any blow hole or cracks.</p>
+      <p>We also supply C45, P20, 4140, EN36C and MnCr5 steels. We can supply the material as per your requirement, with no minimum order.</p>
       <div class="btns"><a class="btn white" href="#contact">Send enquiry</a><a class="btn line" href="#products">See our grades</a></div>
     </div>
     <div class="pic"><Image src={blocks} alt="Forged Doosan mould steel blocks with blue and green painted ends" widths={[480, 800, 1065]} sizes="(max-width: 1000px) 100vw, 56vw" loading="eager" fetchpriority="high" /></div>
@@ -43,8 +45,8 @@ const saw = stockPhoto('bandsaw');
 
   <section id="products" class="section">
     <div class="wrap">
-      <h2>Doosan plastic mould steel</h2>
-      <p class="lead">Our main line. It comes pre-hardened from Doosan in Korea, so you can machine the mould without heat treating it again.</p>
+      <h2>Doosan Plastic Mould Steel</h2>
+      <p class="lead">Our main line. It comes pre-hardened from Doosan in South Korea, so you can machine the mould without heat treating it again.</p>
       <div class="pair">
         <div class="pic"><Image src={furnace} alt="Red-hot steel blocks coming out of the heat treatment furnace at Doosan" widths={[480, 800]} sizes="(max-width: 1000px) 100vw, 420px" /></div>
         <div class="scroll">
@@ -120,7 +122,9 @@ const saw = stockPhoto('bandsaw');
 <style>
   .hero { display: flex; flex-wrap: wrap; background: var(--blue); color: #fff; }
   .copy { flex: 1 1 min(480px, 100%); display: flex; flex-direction: column; justify-content: center; padding: 72px 56px 72px max(32px, calc((100vw - 1280px) / 2 + 32px)); }
-  .copy p { margin: 24px 0 34px; font-size: 21px; line-height: 1.5; max-width: 500px; }
+  .copy p { margin-top: 16px; line-height: 1.55; max-width: 560px; }
+  .copy h1 + p { margin-top: 24px; font-size: 21px; line-height: 1.45; }
+  .copy .btns { margin-top: 32px; }
   .pic { position: relative; }
   .pic :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero .pic { flex: 1.25 1 min(560px, 100%); min-height: min(600px, 80vw); }

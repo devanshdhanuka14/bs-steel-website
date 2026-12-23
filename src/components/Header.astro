@@ -12,7 +12,7 @@ const path = Astro.url.pathname;
 </div>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label={`${site.name}, home`}><Logo /><span>B.S. Steel</span></a>
+    <a class="brand" href="/" aria-label={`${site.name}, home`}><Logo /><span>{site.name}</span></a>
     <nav aria-label="Main">
       <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
       <details name="menu">
@@ -78,5 +78,6 @@ const path = Astro.url.pathname;
     details { position: static; }
     .menu { left: 12px; right: 12px; width: auto; }
     .menu a, .menu strong { padding-inline: 16px; }
+    .brand span { font-size: 26px; }
   }
 </style>
