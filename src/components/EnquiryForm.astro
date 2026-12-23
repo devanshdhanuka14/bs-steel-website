@@ -1,0 +1,70 @@
+---
+// No server needed: the form writes the message, and the visitor sends it
+// from their own WhatsApp or email.
+import { site } from '../data/site';
+import { doosan, others, menuLabel } from '../data/grades';
+---
+<form id="enquiry" data-whatsapp={site.whatsapp} data-email={site.email}>
+  <label>Your name<input name="name" type="text" autocomplete="name" required /></label>
+  <label>Company<input name="company" type="text" autocomplete="organization" /></label>
+  <label>Phone<input name="phone" type="tel" autocomplete="tel" required /></label>
+  <label>Grade
+    <select name="grade">
+      <optgroup label="Doosan">{doosan.map((g) => <option value={menuLabel(g)} data-slug={g.slug}>{menuLabel(g)}</option>)}</optgroup>
+      <optgroup label="Other steels">{others.map((g) => <option value={menuLabel(g)} data-slug={g.slug}>{menuLabel(g)}</option>)}</optgroup>
+      <option value="Not sure">Not sure</option>
+    </select>
+  </label>
+  <label class="full">Size and quantity<textarea name="size" rows="4" required></textarea></label>
+  <div class="full btns">
+    <button class="btn" type="submit" value="whatsapp">Send on WhatsApp</button>
+    <button class="btn plain" type="submit" value="email">Send by email</button>
+  </div>
+  <p class="full note" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#enquiry');
+  if (form) {
+    // Links such as /?grade=c45#contact pick the grade in advance.
+    const wanted = new URLSearchParams(location.search).get('grade');
+    const option = wanted ? form.querySelector<HTMLOptionElement>(`option[data-slug="${CSS.escape(wanted)}"]`) : null;
+    if (option) option.selected = true;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const get = (k: string) => String(f.get(k) ?? '').trim();
+      const text = [
+        'Enquiry from the website',
+        `Name: ${get('name')}`,
+        get('company') && `Company: ${get('company')}`,
+        `Phone: ${get('phone')}`,
+        `Grade: ${get('grade')}`,
+        `Size and quantity: ${get('size')}`,
+      ].filter(Boolean).join('\n');
+      const byEmail = (e.submitter as HTMLButtonElement | null)?.value === 'email';
+      const { whatsapp, email } = form.dataset;
+      const note = form.querySelector('.note')!;
+      if (byEmail && email) {
+        location.href = `mailto:${email}?subject=${encodeURIComponent(`Enquiry: ${get('grade')}`)}&body=${encodeURIComponent(text)}`;
+        note.textContent = 'Your email app should open with the message ready to send.';
+      } else if (!byEmail && whatsapp) {
+        window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        note.textContent = 'WhatsApp should open with the message ready to send.';
+      } else {
+        note.textContent = 'This is a test version of the site. The contact details have not been added yet.';
+      }
+    });
+  }
+</script>
+
+<style>
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 20px; align-content: start; font-size: 17px; font-weight: 500; }
+  label { display: flex; flex-direction: column; gap: 6px; }
+  .full { grid-column: 1 / -1; }
+  input, select, textarea { width: 100%; min-height: 50px; padding: 12px; font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid #7d8791; border-radius: 0; }
+  textarea { resize: vertical; }
+  .plain { background: transparent; color: var(--blue); }
+  .note:empty { display: none; }
+</style>

@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import { grades, menuLabel, type Grade } from '../../data/grades';
+import press from '../../assets/photos/doosan-press.jpg';
+import blocks from '../../assets/photos/doosan-blocks.jpg';
+
+export function getStaticPaths() {
+  return grades.map((grade) => ({ params: { slug: grade.slug }, props: { grade } }));
+}
+interface Props { grade: Grade }
+const { grade: g } = Astro.props;
+const isDoosan = g.group === 'doosan';
+const label = menuLabel(g);
+const enquire = `/?grade=${g.slug}#contact`;
+const title = isDoosan ? `${g.name} Doosan plastic mould steel` : g.title;
+---
+<Base title={`${title} | B.S. Steel Traders, Mumbai`} description={`${g.intro.split('. ')[0].replace(/\.$/, '')}. Cut to size in Mumbai, with no minimum order.`} whatsappText={`Hello, I have an enquiry for ${label}.`}>
+  <section class:list={['dark', 'banner', { photo: isDoosan }]}>
+    {isDoosan && <Image class="bg" src={press} alt="" widths={[640, 1100, 1642]} sizes="100vw" loading="eager" />}
+    <div class="wrap">
+      <div class="title">
+        <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href={isDoosan ? '/#products' : '/#other-steels'}>{isDoosan ? 'Doosan plastic mould steel' : 'Other steels'}</a></nav>
+        <h1>{g.title}</h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="intro">{g.intro}</p>
+        {isDoosan && <><h2>{g.pointsHeading}</h2><ul>{g.points.map((p) => <li>{p}</li>)}</ul></>}
+        <h2>Where it is used</h2>
+        <ul>{g.uses.map((u) => <li>{u}</li>)}</ul>
+        {!isDoosan && <><h2>{g.pointsHeading}</h2><ul>{g.points.map((p) => <li>{p}</li>)}</ul></>}
+      </div>
+      <aside>
+        {isDoosan && <Image src={blocks} alt="Doosan mould steel blocks with painted ends" widths={[480, 800]} sizes="(max-width: 1000px) 100vw, 520px" />}
+        <div class="ask">
+          <h2>Need {g.name} cut to size?</h2>
+          <p>{g.slug === '4140' ? 'Send the diameter, length and number of pieces.' : 'Send the thickness, width, length and number of pieces.'} There is no minimum order.</p>
+          <a class="btn white" href={enquire}>Ask for a price</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <h2>Technical data</h2>
+      <div class="data">
+        {g.mechanical && <SpecTable heading="Mechanical properties" cols={['Property', 'Value']} rows={g.mechanical} />}
+        {g.composition && <SpecTable heading="Chemical composition" cols={['Element', 'Weight %']} rows={g.composition} note={g.compositionNote} />}
+        <SpecTable heading="Equivalent grades" cols={['Standard', isDoosan ? 'Grade (improved)' : 'Grade']} rows={g.equivalents} />
+        {g.welding && <SpecTable heading="Repair welding" cols={['Step', 'Condition']} rows={g.welding} />}
+      </div>
+    </div>
+  </section>
+
+  <section class="section next">
+    <div class="wrap"><h2>{g.next.heading}</h2><p set:html={g.next.html} /></div>
+  </section>
+</Base>
+
+<style>
+  .banner { position: relative; }
+  .banner .wrap { position: relative; padding-block: 60px 56px; }
+  .banner nav { font-size: 16px; }
+  .banner h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1; margin-top: 6px; }
+  .photo { min-height: 330px; display: flex; align-items: flex-end; }
+  .photo .wrap { padding-block: 0; }
+  .photo .title { display: inline-block; background: var(--blue); padding: 26px 40px 24px 32px; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px 64px; align-items: start; }
+  .split h2 { font-size: 36px; }
+  .split > div h2 { margin-top: 40px; }
+  .intro { font-size: 23px; line-height: 1.5; }
+  ul { margin: 12px 0 0; padding-left: 22px; line-height: 1.75; }
+  aside :global(img) { width: 100%; height: 330px; object-fit: cover; object-position: 50% 40%; }
+  .ask { background: var(--blue); color: #fff; padding: 40px; }
+  .ask p { margin: 14px 0 26px; font-size: 20px; }
+  .data { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; margin-top: 32px; align-items: start; }
+  .next { padding-block: 64px 72px; }
+  .next h2 { font-size: 40px; }
+  .next p { margin-top: 14px; font-size: 20px; max-width: 820px; }
+  .next :global(p a) { font-weight: 600; }
+  @media (max-width: 1000px) { .split, .data { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .photo .title { padding: 20px 28px 18px 20px; } .ask { padding: 30px 26px; } .intro { font-size: 21px; } }
+</style>

@@ -1,0 +1,25 @@
+---
+import { site, show } from '../data/site';
+import { doosan, others, menuLabel } from '../data/grades';
+---
+<footer class="dark">
+  <div class="wrap cols">
+    <div><h3 class="name">{site.name}</h3><p>Authorised stockist and dealer of Doosan Enerbility, Korea.</p></div>
+    <div><h3>Doosan mould steel</h3><ul>{doosan.map((g) => <li><a href={`/grades/${g.slug}/`}>{menuLabel(g)}</a></li>)}</ul></div>
+    <div><h3>Other steels</h3><ul>{others.map((g) => <li><a href={`/grades/${g.slug}/`}>{menuLabel(g)}</a></li>)}</ul></div>
+    <div><h3>Company</h3><ul><li><a href="/#doosan">Doosan Enerbility</a></li><li><a href="/#supply">Cutting and supply</a></li><li><a href="/#contact">Contact us</a></li></ul></div>
+    <div><h3>Address</h3>{show.address.map((l) => <div>{l}</div>)}<div>GSTIN: {show.gstin}</div></div>
+  </div>
+  <div class="base"><div class="wrap">© {new Date().getFullYear()} {site.name}</div></div>
+</footer>
+
+<style>
+  footer { font-size: 16px; line-height: 1.5; color: var(--line); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 40px; padding-block: 56px 40px; }
+  h3 { font-size: 22px; color: #fff; margin-bottom: 12px; }
+  .name { font-size: 26px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  a { color: var(--line); }
+  .base { border-top: 1px solid #434b54; font-size: 15px; }
+  .base .wrap { padding-block: 18px 22px; }
+</style>

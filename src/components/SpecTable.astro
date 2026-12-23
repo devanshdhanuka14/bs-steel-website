@@ -1,0 +1,17 @@
+---
+import type { Row } from '../data/grades';
+interface Props { heading: string; cols: [string, string]; rows: Row[]; note?: string }
+const { heading, cols, rows, note } = Astro.props;
+---
+<div>
+  <h3>{heading}</h3>
+  <table>
+    <thead><tr><th scope="col">{cols[0]}</th><th scope="col">{cols[1]}</th></tr></thead>
+    <tbody>{rows.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody>
+  </table>
+  {note && <p>{note}</p>}
+</div>
+<style>
+  h3 { font-size: 27px; margin-bottom: 12px; }
+  p { margin-top: 10px; font-size: 16px; color: var(--muted); }
+</style>
